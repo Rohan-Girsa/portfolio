@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Girsa — Java Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;
+    --ink:#1D1D1B;
+    --ink-soft:#6E6C64;
+    --ink-faint:#A6A399;
+    --line:#E2DED2;
+    --sage:#51695A;
+    --sage-tint:#E7EDE6;
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Inter", -apple-system, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  ::selection{background:var(--sage);color:#fff;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:880px;margin:0 auto;padding:0 32px;}
+  section{padding:104px 0;}
+  .hair{height:1px;background:var(--line);border:none;}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .small-cap{
+    font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:0.16em;
+    text-transform:uppercase;color:var(--ink-faint);
+  }
+
+  /* ============ NAV ============ */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:26px 32px;mix-blend-mode:normal;
+  }
+  .brand{font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;}
+  nav ul{display:flex;gap:34px;}
+  nav ul a{font-size:13px;letter-spacing:0.03em;color:var(--ink-soft);position:relative;padding-bottom:3px;transition:color .2s;}
+  nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--sage);transform:scaleX(0);transform-origin:right;transition:transform .3s ease;}
+  nav ul a:hover{color:var(--ink);}
+  nav ul a:hover::after{transform:scaleX(1);transform-origin:left;}
+  @media (max-width:700px){nav ul{display:none;}}
+
+  /* ============ HERO ============ */
+  .hero{padding-top:168px;padding-bottom:80px;}
+  .hero-grid{display:grid;grid-template-columns:1fr 220px;gap:56px;align-items:center;}
+  .kicker{display:flex;align-items:center;gap:10px;margin-bottom:26px;}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--sage);}
+  h1.name{
+    font-family:var(--serif);font-weight:500;font-size:clamp(42px,7vw,74px);
+    line-height:1.04;letter-spacing:-0.01em;
+  }
+  h1.name em{font-style:italic;color:var(--sage);font-weight:400;}
+  .role-line{
+    margin-top:20px;font-size:16px;color:var(--ink-soft);
+    display:flex;align-items:center;gap:2px;min-height:24px;
+  }
+  .role-line .cursor{
+    display:inline-block;width:1px;height:16px;background:var(--sage);margin-left:2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero-desc{margin-top:24px;max-width:520px;font-size:16px;color:var(--ink-soft);}
+
+  .hero-stats{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap-column:0;font-family:var(--serif);
+    font-size:14.5px;color:var(--ink-soft);
+  }
+  .hero-stats span{display:inline-flex;align-items:baseline;gap:6px;}
+  .hero-stats b{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink);}
+  .hero-stats .sep{color:var(--ink-faint);margin:0 14px;}
+
+  .hero-links{margin-top:38px;display:flex;flex-wrap:wrap;gap:22px;font-size:13.5px;}
+  .hero-links a{color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s;}
+  .hero-links a:hover{color:var(--sage);border-color:var(--sage);}
+
+  .hero-photo{position:relative;order:2;}
+  .photo-ring{
+    border-radius:50%;overflow:hidden;aspect-ratio:1/1;background:var(--sage-tint);
+    box-shadow:0 0 0 1px var(--line), 0 30px 60px -30px rgba(29,29,27,0.25);
+    transition:transform .5s ease;
+  }
+  .photo-ring:hover{transform:scale(1.02);}
+  .photo-ring img{width:100%;height:100%;object-fit:cover;}
+  .photo-ring .fallback{
+    width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:64px;color:var(--sage);
+  }
+  .photo-cap{margin-top:14px;text-align:center;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink-faint);}
+
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-photo{order:-1;max-width:170px;margin:0 auto;}
+  }
+
+  /* ============ SECTION HEAD ============ */
+  .sec-head{margin-bottom:48px;}
+  .sec-head .small-cap{margin-bottom:14px;display:block;}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,36px);letter-spacing:-0.01em;}
+  .sec-head h2 em{font-style:italic;color:var(--sage);}
+  .sec-head p{margin-top:10px;color:var(--ink-soft);font-size:15px;max-width:520px;}
+
+  /* ============ ABOUT ============ */
+  .about p{font-size:16.5px;color:var(--ink-soft);max-width:680px;}
+  .about p + p{margin-top:16px;}
+  .about .pull{
+    font-family:var(--serif);font-style:italic;font-size:19px;color:var(--ink);
+    border-left:2px solid var(--sage);padding-left:20px;margin:28px 0;max-width:600px;
+  }
+  .now-row{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13.5px;color:var(--ink-soft);}
+  .now-row b{color:var(--ink);font-weight:600;}
+
+  /* ============ SKILLS ============ */
+  .skill-cols{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px;}
+  .skill-block{padding-top:20px;border-top:1px solid var(--line);margin-bottom:34px;
+    opacity:0;transform:translateY(14px);transition:opacity .55s ease, transform .55s ease;
+    transition-delay:calc(var(--i,0)*55ms);
+  }
+  .skill-block.in{opacity:1;transform:translateY(0);}
+  .skill-block h3{font-family:var(--serif);font-weight:500;font-size:16px;margin-bottom:10px;}
+  .skill-block .list{font-size:13.5px;color:var(--ink-soft);line-height:1.9;}
+  .skill-block .list span:not(:last-child)::after{content:" · ";color:var(--ink-faint);}
+  @media (max-width:700px){.skill-cols{grid-template-columns:1fr;}}
+
+  /* ============ JOURNEY ============ */
+  .journey{position:relative;margin-top:10px;}
+  .j-item{
+    position:relative;padding-left:64px;padding-bottom:64px;
+    opacity:0;transform:translateY(24px);transition:opacity .65s ease, transform .65s ease;
+  }
+  .j-item.in{opacity:1;transform:translateY(0);}
+  .j-item:last-child{padding-bottom:0;}
+  .j-line{position:absolute;left:19px;top:6px;bottom:0;width:1px;background:var(--line);}
+  .j-item:last-child .j-line{display:none;}
+  .j-fill{position:absolute;left:19px;top:6px;width:1px;height:0%;background:var(--sage);transition:height .5s ease;}
+  .j-item.in .j-fill{height:100%;}
+  .j-dot{
+    position:absolute;left:12px;top:2px;width:15px;height:15px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--ink-faint);
+    transition:border-color .4s ease, background .4s ease;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .j-item.in .j-dot{border-color:var(--sage);}
+  .j-item.current .j-dot{background:var(--sage);}
+  .j-item.current .j-dot::before{
+    content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--sage);
+    animation:ringOut 2.4s ease-out infinite;
+  }
+  @keyframes ringOut{0%{transform:scale(0.7);opacity:0.7;}100%{transform:scale(1.6);opacity:0;}}
+
+  .j-year{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--sage);}
+  .j-role{font-family:var(--serif);font-weight:500;font-size:22px;margin-top:4px;}
+  .j-org{font-size:13.5px;color:var(--ink-faint);margin-top:2px;margin-bottom:14px;}
+  .j-award{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-style:italic;
+    font-size:13.5px;color:var(--sage);margin-bottom:16px;
+    border-bottom:1px solid var(--sage-tint);padding-bottom:2px;
+  }
+  .j-award::before{content:"✦";font-style:normal;font-size:11px;}
+
+  .j-group{margin-top:16px;}
+  .j-group:first-of-type{margin-top:0;}
+  .j-group h4{font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;}
+  .j-group li{position:relative;padding-left:16px;margin-bottom:8px;font-size:14.5px;color:var(--ink-soft);}
+  .j-group li::before{content:"–";position:absolute;left:0;color:var(--ink-faint);}
+  .j-group li b{color:var(--ink);font-weight:600;}
+
+  @media (max-width:600px){
+    .j-item{padding-left:44px;}
+    .j-line,.j-fill{left:9px;}
+    .j-dot{left:2px;width:13px;height:13px;}
+  }
+
+  /* ============ EDUCATION ============ */
+  .edu-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;}
+  .edu-cols h3{font-family:var(--serif);font-weight:500;font-size:16px;margin-bottom:16px;padding-top:20px;border-top:1px solid var(--line);}
+  .edu-row{margin-bottom:16px;}
+  .edu-row .t{font-size:14.5px;font-weight:600;}
+  .edu-row .s{font-size:13px;color:var(--ink-faint);margin-top:2px;}
+  .cert-row{font-size:13.5px;color:var(--ink-soft);padding:8px 0;border-top:1px dashed var(--line);}
+  .cert-row:first-of-type{border-top:none;}
+  @media (max-width:700px){.edu-cols{grid-template-columns:1fr;}}
+
+  /* ============ FOOTER ============ */
+  footer{padding:120px 0 70px;border-top:1px solid var(--line);}
+  footer h2{
+    font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,48px);
+    max-width:560px;line-height:1.12;
+  }
+  footer h2 em{font-style:italic;color:var(--sage);}
+  .foot-links{margin-top:34px;display:flex;flex-wrap:wrap;gap:28px;}
+  .foot-links a{font-size:14.5px;color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s;}
+  .foot-links a:hover{color:var(--sage);border-color:var(--sage);}
+  .foot-note{margin-top:80px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink-faint);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Rohan Girsa</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Stack</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="dot"></span><span class="small-cap">Delhi, India — Open to opportunities</span></div>
+        <h1 class="name">Rohan Girsa,<br><em>Java developer.</em></h1>
+        <div class="role-line"><span id="typed"></span><span class="cursor"></span></div>
+        <p class="hero-desc">Three years building backend systems that hold up under load — async pipelines, event-driven services, and the occasional AI product shipped alongside them.</p>
+
+        <div class="hero-stats">
+          <span><b>3+</b>&nbsp;years</span><span class="sep">·</span>
+          <span><b>25+</b>&nbsp;services</span><span class="sep">·</span>
+          <span><b>1,000+</b>&nbsp;tasks/sec</span><span class="sep">·</span>
+          <span><b>2</b>&nbsp;awards</span>
+        </div>
+
+        <div class="hero-links">
+          <a href="mailto:girsarohan@gmail.com">girsarohan@gmail.com</a>
+          <a href="tel:+918527639801">+91 85276 39801</a>
+          <a href="https://www.linkedin.com/in/rohan-girsa-0a7088255/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <div class="photo-ring">
+          <img src="../images/photo.jpg" alt="Rohan Girsa" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="fallback" style="display:none;">RG</div>
+        </div>
+        <div class="photo-cap">Portrait</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about" class="about">
+    <div class="sec-head reveal">
+      <span class="small-cap">About</span>
+      <h2>A little <em>context</em></h2>
+    </div>
+    <div class="reveal">
+      <p>I design, build, and ship backend systems in Java and Spring Boot — mostly microservices that talk to each other over REST, message queues, and the occasional SOAP endpoint nobody wants to touch. I've worked across telecom, fintech, logistics, and more recently AI products.</p>
+      <p class="pull">Lately that's meant a lot of async work — WebFlux for throughput, ActiveMQ for decoupling, Docker for shipping it all somewhere consistent.</p>
+      <p>I integrate identity with Keycloak, wire up cloud infrastructure on AWS, and I'm increasingly the person called in when an LLM API needs a proper backend behind it instead of a notebook.</p>
+      <div class="now-row">
+        <span><b>Currently</b> Backend Developer (Java), Teeoff Technologies</span>
+        <span><b>Since</b> Jul 2025</span>
+        <span><b>Focus</b> AI product backends, AR infrastructure</span>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hair">
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="small-cap">Stack</span>
+      <h2>What I build <em>with</em></h2>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-block" style="--i:0"><h3>Languages &amp; Core</h3><div class="list"><span>Java 17</span><span>JavaScript</span><span>SQL</span><span>Multithreading</span><span>Streams</span></div></div>
+      <div class="skill-block" style="--i:1"><h3>Frameworks</h3><div class="list"><span>Spring Boot 3</span><span>Spring MVC</span><span>WebFlux</span><span>Langchain4j</span><span>Angular</span><span>ReactJS</span></div></div>
+      <div class="skill-block" style="--i:2"><h3>APIs &amp; Data</h3><div class="list"><span>REST</span><span>SOAP</span><span>MySQL</span><span>PostgreSQL</span><span>MongoDB</span><span>Milvus</span></div></div>
+      <div class="skill-block" style="--i:3"><h3>Cloud &amp; DevOps</h3><div class="list"><span>AWS Lambda</span><span>AWS SSM</span><span>Docker</span><span>Git</span><span>CI/CD</span></div></div>
+      <div class="skill-block" style="--i:4"><h3>Security &amp; Messaging</h3><div class="list"><span>Keycloak</span><span>SSO</span><span>RBAC</span><span>OAuth</span><span>ActiveMQ</span><span>Event-Driven</span></div></div>
+      <div class="skill-block" style="--i:5"><h3>AI &amp; ML</h3><div class="list"><span>OpenAI API</span><span>Gemini</span><span>DeepSeek</span><span>Llama</span><span>RAG</span><span>OCR</span></div></div>
+    </div>
+  </section>
+
+  <hr class="hair">
+
+  <section id="journey">
+    <div class="sec-head reveal">
+      <span class="small-cap">Journey</span>
+      <h2>Six years, <em>three</em> chapters</h2>
+      <p>From front-end pages to the backend systems powering AI products.</p>
+    </div>
+
+    <div class="journey">
+      <div class="j-item">
+        <div class="j-line"></div><div class="j-fill"></div><div class="j-dot"></div>
+        <div class="j-year">2019 — 2022</div>
+        <div class="j-role">Web Designer</div>
+        <div class="j-org">ZEWEB MEDIA, Delhi</div>
+        <div class="j-group">
+          <ul>
+            <li>Developed and maintained responsive client sites (fatice.com, blacktomato.com) in HTML, CSS, and JavaScript.</li>
+            <li>Optimized front-end performance — the starting point for a move into backend engineering.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="j-item">
+        <div class="j-line"></div><div class="j-fill"></div><div class="j-dot"></div>
+        <div class="j-year">2023 — 2025</div>
+        <div class="j-role">Software Engineer (Java)</div>
+        <div class="j-org">Altruist Technologies Pvt. Ltd., Delhi</div>
+        <div class="j-award">Best Newcomer, Technical</div>
+        <div class="j-group">
+          <h4>AI &amp; Automation</h4>
+          <ul>
+            <li>Built <b>Talent Tally</b>, an AI resume matcher — <b>35%</b> better match precision, <b>1,000+</b> async tasks/sec via WebFlux.</li>
+            <li>Built the OneTouch Verification System — OCR-based ID validation at <b>70%</b> accuracy, <b>3x</b> faster.</li>
+          </ul>
+        </div>
+        <div class="j-group">
+          <h4>Telecom &amp; Fintech</h4>
+          <ul>
+            <li>Delivered a WAP portal for <b>Telkomsel</b> — engagement up <b>25%</b>, publishing time down <b>40%</b>.</li>
+            <li>Built the Dependo Payout Management System — payout errors down <b>70%</b>, reconciliation time down <b>60%</b>.</li>
+            <li>Integrated Keycloak SSO/RBAC, cutting onboarding effort by <b>50%</b>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="j-item current">
+        <div class="j-line"></div><div class="j-fill"></div><div class="j-dot"></div>
+        <div class="j-year">2025 — Present</div>
+        <div class="j-role">Backend Developer (Java)</div>
+        <div class="j-org">Teeoff Technologies, Delhi</div>
+        <div class="j-award">TorchBearer Award</div>
+        <div class="j-group">
+          <h4>AI-Powered Products</h4>
+          <ul>
+            <li>Built backend services for <b>TeeAI</b> — chat, image, video, and podcast generation over LLM APIs.</li>
+            <li>Built <b>TeeScholar</b>, an AI study assistant using Java-based RAG pipelines.</li>
+            <li>Shipped <b>TeeAgri</b> and <b>TeeAlly</b>, and a Callback Manager handling async callbacks for <b>25+</b> services.</li>
+          </ul>
+        </div>
+        <div class="j-group">
+          <h4>AR &amp; Infrastructure</h4>
+          <ul>
+            <li>Sole backend developer on a full-stack, location-based AR platform.</li>
+            <li>Moved credential management to AWS SSM Parameter Store across all microservices.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hair">
+
+  <section id="education">
+    <div class="sec-head reveal">
+      <span class="small-cap">Record</span>
+      <h2>Education &amp; <em>certifications</em></h2>
+    </div>
+    <div class="edu-cols reveal">
+      <div>
+        <h3>Education</h3>
+        <div class="edu-row"><div class="t">B.E. in Information Technology</div><div class="s">Netaji Subhas Institute of Technology · 2013–2017 · 60.8%</div></div>
+        <div class="edu-row"><div class="t">12th, CBSE</div><div class="s">Modern Era Convent School · 85.2%</div></div>
+        <div class="edu-row"><div class="t">10th, CBSE</div><div class="s">Modern Era Convent School · 85.5%</div></div>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <div class="cert-row">Learn Java Programming: Beginner to Master — Udemy</div>
+        <div class="cert-row">Java Tutorial for Complete Beginners — Udemy</div>
+        <div class="cert-row">MongoDB for JavaScript Developers — MongoDB University</div>
+        <div class="cert-row">MongoDB for Node.js Developers — MongoDB University</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="small-cap reveal">Contact</span>
+    <h2 class="reveal" style="margin-top:14px;">Let's build something <em>worth shipping.</em></h2>
+    <div class="foot-links reveal">
+      <a href="mailto:girsarohan@gmail.com">girsarohan@gmail.com</a>
+      <a href="tel:+918527639801">+91 85276 39801</a>
+      <a href="https://www.linkedin.com/in/rohan-girsa-0a7088255/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="foot-note">
+      <span>Rohan Girsa — Java Developer</span>
+      <span>Delhi, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal, .skill-block, .j-item').forEach(el => io.observe(el));
+
+  // once-only typewriter for the role line
+  const roles = ["Spring Boot", "Microservices", "REST APIs", "AI-backed products"];
+  const typedEl = document.getElementById('typed');
+  let ri = 0, ci = 0, deleting = false;
+  function typeTick(){
+    const word = roles[ri];
+    if(!deleting){
+      ci++;
+      typedEl.textContent = word.slice(0, ci);
+      if(ci === word.length){ deleting = true; setTimeout(typeTick, 1100); return; }
+    } else {
+      ci--;
+      typedEl.textContent = word.slice(0, ci);
+      if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+    }
+    setTimeout(typeTick, deleting ? 28 : 48);
+  }
+  typeTick();
+</script>
+
+</body>
+</html>
